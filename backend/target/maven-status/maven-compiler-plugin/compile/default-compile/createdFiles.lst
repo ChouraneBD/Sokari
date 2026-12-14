@@ -1,0 +1,13 @@
+com/sokari/glucose/service/exception/MeasurementNotFoundException.class
+com/sokari/glucose/entity/GlucoseMeasurement.class
+com/sokari/config/WebConfig.class
+com/sokari/glucose/service/GlucoseMeasurementService.class
+com/sokari/glucose/controller/dto/ApiError.class
+com/sokari/glucose/repository/GlucoseMeasurementRepository.class
+com/sokari/glucose/service/exception/InvalidMeasurementException.class
+com/sokari/glucose/exception/ApiExceptionHandler.class
+com/sokari/glucose/controller/dto/CreateMeasurementRequest.class
+com/sokari/glucose/controller/dto/MeasurementResponse.class
+com/sokari/glucose/entity/MeasurementSource.class
+com/sokari/SokariBackendApplication.class
+com/sokari/glucose/controller/GlucoseMeasurementController.class

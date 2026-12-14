@@ -1,0 +1,3 @@
+# Sokari Glucose Monitoring
+User-agent: *
+Disallow: /

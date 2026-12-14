@@ -1,0 +1,13 @@
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/SokariBackendApplication.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/config/WebConfig.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/controller/GlucoseMeasurementController.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/controller/dto/ApiError.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/controller/dto/CreateMeasurementRequest.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/controller/dto/MeasurementResponse.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/entity/GlucoseMeasurement.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/entity/MeasurementSource.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/exception/ApiExceptionHandler.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/repository/GlucoseMeasurementRepository.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/service/GlucoseMeasurementService.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/service/exception/InvalidMeasurementException.java
+/home/badreddine/Projects/Sokari/backend/src/main/java/com/sokari/glucose/service/exception/MeasurementNotFoundException.java
