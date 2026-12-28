@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --mint: #e3f6d4;
+  --mint-2: #f4fbeb;
+  --leaf: #c8f26e;
+  --leaf-deep: #2f7a32;
+  --butter: #fff3c2;
+  --coral: #f15f24;
+  --coral-deep: #d24c14;
+  --ink: #2a2a2a;
+  --mute: #6d756b;
+  --line: #e3eadc;
+  --card: #ffffff;
+  --shadow: 0 12px 32px rgba(72, 104, 46, 0.08);
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), ui-sans-serif, sans-serif;
+  --color-mint: var(--mint);
+  --color-mint-2: var(--mint-2);
+  --color-leaf: var(--leaf);
+  --color-leaf-deep: var(--leaf-deep);
+  --color-butter: var(--butter);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --shadow-card: var(--shadow);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--mint);
+  color: var(--ink);
+  font-family: var(--font-nunito), ui-sans-serif, sans-serif;
+}
+
+::selection {
+  background: var(--leaf);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
