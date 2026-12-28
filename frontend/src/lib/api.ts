@@ -1,85 +1,59 @@
-import { GlucoseMeasurement, ChartDataPoint } from '@/types';
+import type { Measurement, MeasurementSource } from "@/lib/glucose";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api';
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
-export async function fetchMeasurements(): Promise<GlucoseMeasurement[]> {
-  const response = await fetch(`${API_BASE}/measurements`, {
-    next: { revalidate: 5 },
-  });
-  if (!response.ok) throw new Error('Failed to fetch measurements');
-  return response.json();
+export type FieldErrors = Record<string, string>;
+
+export class ApiError extends Error {
+  fieldErrors: FieldErrors;
+
+  constructor(message: string, fieldErrors: FieldErrors = {}) {
+    super(message);
+    this.name = "ApiError";
+    this.fieldErrors = fieldErrors;
+  }
 }
 
-export async function fetchLatestMeasurement(): Promise<GlucoseMeasurement | null> {
-  const response = await fetch(`${API_BASE}/measurements/latest`, {
-    next: { revalidate: 5 },
-  });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error('Failed to fetch latest measurement');
-  return response.json();
-}
-
-export async function createMeasurement(data: {
+export type NewMeasurement = {
   valueMgDl: number;
   measuredAt?: string;
-  source?: 'MANUAL' | 'SIMULATOR';
+  source: MeasurementSource;
   note?: string;
-}): Promise<GlucoseMeasurement> {
-  const response = await fetch(`${API_BASE}/measurements`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || 'Failed to create measurement');
-  }
+};
+
+export async function fetchMeasurements(): Promise<Measurement[]> {
+  const response = await request("/api/measurements");
   return response.json();
 }
 
-export function transformToChartData(measurements: GlucoseMeasurement[]): ChartDataPoint[] {
-  return measurements
-    .slice()
-    .reverse()
-    .map((m) => ({
-      time: new Date(m.measuredAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-      value: m.valueMgDl,
-      source: m.source,
-    }));
+export async function createMeasurement(measurement: NewMeasurement): Promise<Measurement> {
+  const response = await request("/api/measurements", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(measurement),
+  });
+  return response.json();
 }
 
-export function calculateStatistics(measurements: GlucoseMeasurement[]) {
-  if (measurements.length === 0) {
-    return {
-      current: 0,
-      min: 0,
-      max: 0,
-      average: 0,
-      inRange: 0,
-      aboveRange: 0,
-      belowRange: 0,
-      totalMeasurements: 0,
-    };
+async function request(path: string, init?: RequestInit): Promise<Response> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, { cache: "no-store", ...init });
+  } catch {
+    throw new ApiError(`Cannot reach the backend at ${API_URL}.`);
   }
 
-  const values = measurements.map((m) => m.valueMgDl);
-  const current = values[0];
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const average = values.reduce((a, b) => a + b, 0) / values.length;
+  if (!response.ok) {
+    throw await readError(response);
+  }
+  return response;
+}
 
-  const inRange = values.filter((v) => v >= 70 && v <= 180).length;
-  const aboveRange = values.filter((v) => v > 180).length;
-  const belowRange = values.filter((v) => v < 70).length;
-
-  return {
-    current,
-    min,
-    max,
-    average: Math.round(average * 10) / 10,
-    inRange,
-    aboveRange,
-    belowRange,
-    totalMeasurements: values.length,
-  };
+async function readError(response: Response): Promise<ApiError> {
+  try {
+    const body = (await response.json()) as { message?: string; fieldErrors?: FieldErrors };
+    return new ApiError(body.message || `Request failed (${response.status}).`, body.fieldErrors ?? {});
+  } catch {
+    return new ApiError(`Request failed (${response.status}).`);
+  }
 }

@@ -1,35 +1,22 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: "Sokari - Glucose Monitoring Dashboard",
-  description: "Real-time glucose monitoring with 3D visualization and analytics",
+  title: "Sokari — Glucose log",
+  description: "Patient dashboard for recorded glucose measurements.",
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0a0a0f",
-  width: "device-width",
-  initialScale: 1,
-};
-
-export default function RootLayout({ children }: React.PropsWithChildren) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <head>
-        <link rel="preconnect" href="http://localhost:8080" />
-      </head>
-      <body className="min-h-screen bg-[#0a0a0f] text-white m-0 p-0">{children}</body>
+    <html lang="en" className={`${nunito.variable} h-full antialiased`}>
+      <body className="min-h-full bg-mint font-sans text-ink">{children}</body>
     </html>
   );
 }
