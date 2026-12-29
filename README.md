@@ -59,3 +59,9 @@ Stop it with Ctrl+C. Each reading is posted as `source: SIMULATOR` with a note t
 ```bash
 python3 simulator/simulate_glucose.py --url http://localhost:8080/api/measurements --min-interval 10 --max-interval 15
 ```
+
+## Windows (PowerShell)
+
+- Backend: `.\mvnw.cmd spring-boot:run`
+- Frontend: install dependencies once with `npm install` (or `npm.cmd install` if execution policy blocks `npm.ps1`), then run `npm.cmd run dev`
+- Simulator: `python simulator\simulate_glucose.py`
