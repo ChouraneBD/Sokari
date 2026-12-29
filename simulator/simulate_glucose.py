@@ -34,11 +34,19 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--min-interval", type=float, default=10, help="Minimum seconds between readings")
     parser.add_argument("--max-interval", type=float, default=15, help="Maximum seconds between readings")
+    parser.add_argument(
+        "--count",
+        type=int,
+        default=None,
+        help="Stop after sending this many readings (default: run until Ctrl+C)",
+    )
     args = parser.parse_args()
     if args.min_interval <= 0 or args.max_interval <= 0:
         parser.error("intervals must be greater than 0")
     if args.min_interval > args.max_interval:
         parser.error("--min-interval cannot be greater than --max-interval")
+    if args.count is not None and args.count < 1:
+        parser.error("--count must be at least 1")
     return args
 
 
@@ -79,8 +87,11 @@ def main() -> int:
     print("SIMULATED DATA — these are not real patient measurements.", flush=True)
     print(f"Posting to {args.url}", flush=True)
     print(f"A new reading every {args.min_interval:g}–{args.max_interval:g} seconds.", flush=True)
+    if args.count is not None:
+        print(f"Stopping after {args.count} reading(s).", flush=True)
     print("Press Ctrl+C to stop.", flush=True)
 
+    sent = 0
     try:
         while True:
             try:
@@ -92,6 +103,11 @@ def main() -> int:
                 print(f"[simulated] Could not reach the API ({exc.reason}). Retrying.", flush=True)
             except TimeoutError:
                 print("[simulated] API request timed out. Retrying.", flush=True)
+
+            sent += 1
+            if args.count is not None and sent >= args.count:
+                print(f"Sent {sent} reading(s). Done.", flush=True)
+                return 0
 
             time.sleep(random.uniform(args.min_interval, args.max_interval))
             value = next_value(value)
